@@ -13,6 +13,7 @@ import { Transform } from "class-transformer";
  */
 export class CreateWebhookDto {
   @IsString()
+  //trim whitespace and validate length to prevent injection attacks
   @IsNotEmpty({ message: "Source is required" })
   @MaxLength(255, { message: "Source must be at most 255 characters" })
   @Transform(({ value }) => value?.trim())
